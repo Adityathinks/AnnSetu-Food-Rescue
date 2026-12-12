@@ -12,13 +12,13 @@ export const connectDB = async () => {
     return conn;
   } catch (err) {
     console.warn(`⚠️ Could not connect to default MongoDB URI (${err.message}).`);
-    console.log(`🚀 Booting local embedded MongoDB (v6.0.4) for seamless local execution...`);
+    console.log(`🚀 Booting local embedded MongoDB (v7.0.14) for seamless local execution...`);
     
     try {
       const { MongoMemoryServer } = await import('mongodb-memory-server');
       const mongod = await MongoMemoryServer.create({
         binary: {
-          version: '6.0.4' // Compatible with macOS Monterey (12.x) and newer
+          version: '7.0.14' // Compatible with macOS Monterey (12.x) and newer
         }
       });
       const memoryUri = mongod.getUri();
