@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@custom variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-main: #F7F9F6;
+    --bg-card: #FFFFFF;
+    --text-main: #202B25;
+    --text-muted: #66736A;
+    --border-color: #E5EBE5;
+    --primary-emerald: #176B4D;
+  }
+
+  .dark {
+    --bg-main: #101713;
+    --bg-card: #17221C;
+    --text-main: #F3F7F3;
+    --text-muted: #A5B5AA;
+    --border-color: #29372F;
+    --primary-emerald: #65D6A0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* Frosted Glassmorphism Utilities */
+.glass-navbar {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(229, 235, 229, 0.8);
+}
+
+.dark .glass-navbar {
+  background: rgba(23, 34, 28, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid #E5EBE5;
+  box-shadow: 0 8px 30px rgba(23, 107, 77, 0.05);
+}
+
+.dark .glass-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+/* Automatic Dark Mode Surface Overrides */
+.dark body,
+.dark .min-h-screen,
+.dark .bg-slate-50 {
+  background-color: #101713 !important;
+  color: #F3F7F3 !important;
+}
+
+.dark .bg-white {
+  background-color: #17221C !important;
+  border-color: #29372F !important;
+  color: #F3F7F3 !important;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: #F3F7F3 !important;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-500 {
+  color: #A5B5AA !important;
+}
+
+
+/* Leaflet map container styling */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  z-index: 10;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem !important;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1) !important;
+  border: 1px solid #e2e8f0;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Fix Light Mode vs Dark Mode Navbar & Glass Cards */
+html:not(.dark) .glass-navbar {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-bottom: 1px solid #E5EBE5 !important;
+}
+
+html.dark .glass-navbar {
+  background: rgba(16, 23, 19, 0.80) !important;
+  border-bottom: 1px solid rgba(101, 214, 160, 0.15) !important;
+}
+
+html.dark .bg-white\/90,
+html.dark .bg-white\/80,
+html.dark .bg-slate-50\/80 {
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+/* Force Donate Button & Hero to obey website theme toggle */
+html:not(.dark) .donate-btn {
+  background-color: #FFFFFF !important;
+  color: #176B4D !important;
+  border: 1px solid #176B4D !important;
+}
+
+html.dark .donate-btn {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #F3F7F3 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+/* Hero Background Light Mode Fix */
+html:not(.dark) section:first-of-type {
+  background-color: #F7F9F6 !important;
+  color: #202B25 !important;
+}
+
+html:not(.dark) section:first-of-type h1 {
+  color: #202B25 !important;
+}
+
+html:not(.dark) section:first-of-type p {
+  color: #66736A !important;
+}
+/* High-Contrast Dark Mode Text & Sub-label Fixes */
+html.dark .text-slate-400,
+html.dark .text-gray-400,
+html.dark .text-gray-500,
+html.dark .text-gray-600 {
+  color: #CBD5E1 !important;
+}
+
+html.dark .text-emerald-600,
+html.dark .text-emerald-700 {
+  color: #6EE7B7 !important;
+}
+
+html.dark .text-blue-600,
+html.dark .text-blue-700 {
+  color: #93C5FD !important;
+}
+
+html.dark .text-amber-600,
+html.dark .text-amber-700 {
+  color: #FCD34D !important;
+}
+
+html.dark .text-purple-600,
+html.dark .text-purple-700 {
+  color: #D8B4FE !important;
+}
+
+/* Fix white badges in footer & navbar during Dark Mode */
+html.dark footer .bg-white,
+html.dark footer .bg-slate-100,
+html.dark nav .bg-white {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #F3F7F3 !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+/* Brighten Donation Pipeline Labels & Darken Progress Track */
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-neutral-600,
+html.dark .text-stone-600 {
+  color: #F3F7F3 !important;
+}
+
+html.dark .bg-slate-100,
+html.dark .bg-gray-100 {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+/* Make all card labels & counts crisp white in Dark Mode */
+html.dark .bg-white span,
+html.dark .glass-card span {
+  color: #F3F7F3 !important;
+}
+/* Fix SDG 2 & SDG 12 Footer Pills in Dark Mode */
+html.dark footer span.rounded-full,
+html.dark footer div.rounded-full {
+  background-color: rgba(101, 214, 160, 0.14) !important;
+  color: #6EE7B7 !important;
+  border: 1px solid rgba(101, 214, 160, 0.3) !important;
+}
